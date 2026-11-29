@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/>
+    </marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="880" fill="#FFFFFF"/>
+  <text x="40" y="42" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" fill="#64748B">ARSITEKTUR USULAN · THREE-TIER, MULTI-AZ</text>
+  <text x="40" y="66" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#94A3B8">Tier presentasi dipisahkan dari tier aplikasi dan data agar masing-masing dapat diskalakan sendiri.</text>
+
+  <!-- user + dns -->
+  <rect x="32" y="352" width="150" height="126" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <circle cx="107" cy="392" r="17" fill="#E2E8F0"/>
+  <circle cx="107" cy="386" r="6" fill="#64748B"/>
+  <path d="M96 402c2-8 20-8 22 0" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+  <text x="107" y="433" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Pengguna</text>
+  <text x="107" y="452" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#64748B">HTTPS 443</text>
+
+  <rect x="214" y="364" width="140" height="102" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="284" y="394" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0B3B36">Route 53</text>
+  <text x="284" y="414" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#64748B">app.kosthub.id</text>
+  <text x="284" y="429" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#64748B">api.kosthub.id</text>
+  <path d="M182 415 H210" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+
+  <!-- aws -->
+  <rect x="394" y="88" width="816" height="690" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="7 5"/>
+  <text x="416" y="114" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#475569">AWS CLOUD · REGION us-east-1</text>
+
+  <!-- presentation tier -->
+  <rect x="424" y="128" width="756" height="142" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="442" y="150" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#0F766E">1 · PRESENTATION TIER</text>
+  <text x="442" y="166" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#94A3B8">public edge · cache global</text>
+
+  <rect x="470" y="174" width="238" height="76" rx="9" fill="#EFF8F6" stroke="#0F766E"/>
+  <text x="589" y="200" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0B3B36">CloudFront</text>
+  <text x="589" y="218" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#64748B">CDN + HTTPS + gzip/brotli</text>
+  <text x="589" y="233" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#64748B">cache HTML/CSS/JS</text>
+
+  <rect x="790" y="174" width="250" height="76" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="915" y="200" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Amazon S3</text>
+  <text x="915" y="218" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#64748B">static origin: HTML, CSS, JS</text>
+  <text x="915" y="233" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#64748B">versioned bucket, private</text>
+  <path d="M710 212 H786" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="748" y="203" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9" fill="#64748B">origin</text>
+
+  <!-- route 53 to cloudfront -->
+  <path d="M320 364 V212 H466" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#at)"/>
+  <text x="335" y="330" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#0F766E">static</text>
+
+  <!-- application tier -->
+  <rect x="424" y="288" width="756" height="330" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="442" y="310" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#0F766E">2 · APPLICATION TIER</text>
+  <text x="442" y="326" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#94A3B8">private subnets · tanpa IP publik</text>
+
+  <rect x="686" y="340" width="232" height="66" rx="9" fill="#0B3B36"/>
+  <text x="802" y="366" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Application Load Balancer</text>
+  <text x="802" y="384" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#BFDCD6">health check · least response time</text>
+
+  <path d="M354 415 H560 V373 H682" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#at)"/>
+  <text x="575" y="363" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#0F766E">API /api/*</text>
+
+  <!-- asg -->
+  <rect x="454" y="428" width="696" height="172" rx="12" fill="#F8FAFC" stroke="#0F766E" stroke-dasharray="7 4"/>
+  <text x="470" y="448" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0B3B36">Auto Scaling Group · min 2, max 6 · target tracking CPU 60%</text>
+
+  <rect x="470" y="462" width="316" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="486" y="482" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#64748B">AZ us-east-1a</text>
+  <rect x="488" y="494" width="280" height="70" rx="8" fill="#EFF8F6" stroke="#D5E7E2"/>
+  <text x="628" y="516" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0B3B36">EC2 · t3.small</text>
+  <text x="628" y="533" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#64748B">Gunicorn + Flask · app container</text>
+  <text x="628" y="548" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#64748B">stateless worker</text>
+
+  <rect x="818" y="462" width="316" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="834" y="482" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#64748B">AZ us-east-1b</text>
+  <rect x="836" y="494" width="280" height="70" rx="8" fill="#EFF8F6" stroke="#D5E7E2"/>
+  <text x="976" y="516" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0B3B36">EC2 · t3.small</text>
+  <text x="976" y="533" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#64748B">Gunicorn + Flask · app container</text>
+  <text x="976" y="548" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#64748B">stateless worker</text>
+
+  <path d="M760 406 V430 H628 V490" fill="none" stroke="#0F766E" stroke-width="1.7" marker-end="url(#at)"/>
+  <path d="M844 406 V430 H976 V490" fill="none" stroke="#0F766E" stroke-width="1.7" marker-end="url(#at)"/>
+
+  <!-- data tier -->
+  <rect x="424" y="646" width="756" height="112" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="442" y="668" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#0F766E">3 · DATA TIER</text>
+  <text x="442" y="684" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#94A3B8">satu sumber data untuk semua instance</text>
+
+  <rect x="620" y="678" width="300" height="62" rx="9" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="770" y="700" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#92400E">Amazon EFS · shared JSON store</text>
+  <text x="770" y="718" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#B45309">mount di kedua instance · replikasi multi-AZ</text>
+  <text x="770" y="732" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#B45309">pengganti database, bukan volume tambahan</text>
+
+  <rect x="988" y="678" width="170" height="62" rx="9" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="1073" y="700" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#334155">CloudWatch</text>
+  <text x="1073" y="717" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#64748B">alarm CPU · request · latency</text>
+  <text x="1073" y="731" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#64748B">dashboard &amp; log terpusat</text>
+
+  <path d="M628 564 V676 H616" fill="none" stroke="#B45309" stroke-width="1.6" marker-end="url(#aa)"/>
+  <path d="M976 564 V676 H924" fill="none" stroke="#B45309" stroke-width="1.6" marker-end="url(#aa)"/>
+  <text x="700" y="641" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" fill="#B45309">baca / tulis JSON</text>
+
+  <!-- bottom badges -->
+  <rect x="40" y="808" width="126" height="34" rx="17" fill="#DCFCE7"/>
+  <text x="103" y="830" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#15803D">Multi-AZ</text>
+  <rect x="178" y="808" width="176" height="34" rx="17" fill="#EFF8F6"/>
+  <text x="266" y="830" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0F766E">Auto Scaling 2–6</text>
+  <rect x="366" y="808" width="164" height="34" rx="17" fill="#EFF8F6"/>
+  <text x="448" y="830" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0F766E">ALB health check</text>
+  <rect x="542" y="808" width="174" height="34" rx="17" fill="#FEF3C7"/>
+  <text x="629" y="830" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#B45309">CloudFront cache</text>
+  <rect x="728" y="808" width="176" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="816" y="830" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#334155">EFS shared state</text>
+</svg>
