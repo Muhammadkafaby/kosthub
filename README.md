@@ -7,7 +7,9 @@ KostHub adalah aplikasi web pengelolaan kos-kosan untuk menggantikan pencatatan 
 - **Backend:** Flask 3, REST API JSON, satu origin dengan frontend.
 - **Frontend:** HTML, CSS, dan JavaScript murni tanpa framework.
 - **Penyimpanan:** list of dict Python di memori (*in-memory JSON store*), tanpa database.
-- **Produksi:** Nginx (port 80) sebagai reverse proxy ke gunicorn 2 worker (port 8000), dikelola systemd.
+- **Produksi:** Nginx (port 80) sebagai reverse proxy ke Gunicorn 1 proses, 8 thread (gthread) pada port 8000, dikelola systemd.
+
+Satu proses Gunicorn disengaja: penyimpanan in-memory dan tabel token bersifat per-proses, sedangkan thread berbagi state yang sama.
 
 Semua data di-*seed* saat proses backend mulai dan kembali ke kondisi awal setiap kali server dijalankan ulang. Perilaku ini disengaja untuk demonstrasi mata kuliah, bukan untuk data produksi.
 

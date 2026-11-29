@@ -54,7 +54,7 @@ User=${APP_USER}
 Group=${APP_USER}
 WorkingDirectory=${APP_DIR}
 Environment=PYTHONUNBUFFERED=1
-ExecStart=${APP_DIR}/.venv/bin/gunicorn --chdir backend -w 2 -b 0.0.0.0:8000 app:app
+ExecStart=${APP_DIR}/.venv/bin/gunicorn --chdir backend --worker-class gthread --workers 1 --threads 8 -b 0.0.0.0:8000 app:app
 Restart=always
 RestartSec=3
 
