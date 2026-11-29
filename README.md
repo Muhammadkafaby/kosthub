@@ -7,7 +7,7 @@ KostHub adalah aplikasi web pengelolaan kos-kosan untuk menggantikan pencatatan 
 - **Backend:** Flask 3, REST API JSON, satu origin dengan frontend.
 - **Frontend:** HTML, CSS, dan JavaScript murni tanpa framework.
 - **Penyimpanan:** list of dict Python di memori (*in-memory JSON store*), tanpa database.
-- **Produksi:** gunicorn 2 worker di balik port 8000, dikelola systemd.
+- **Produksi:** Nginx (port 80) sebagai reverse proxy ke gunicorn 2 worker (port 8000), dikelola systemd.
 
 Semua data di-*seed* saat proses backend mulai dan kembali ke kondisi awal setiap kali server dijalankan ulang. Perilaku ini disengaja untuk demonstrasi mata kuliah, bukan untuk data produksi.
 
@@ -114,7 +114,7 @@ Autentikasi memakai header `Authorization: Bearer <token>` untuk endpoint bertan
 
 ## Deploy ke Amazon EC2
 
-Prasyarat: akun AWS, key pair SSH, dan Security Group dengan inbound SSH 22 (dari IP Anda) serta HTTP 80 (dari `0.0.0.0/0`).
+Prasyarat: akun AWS, key pair SSH, dan Security Group dengan inbound SSH 22 (dari IP admin) serta HTTP 80 (dari `0.0.0.0/0`).
 
 1. Jalankan instance **Amazon Linux 2023** tipe `t3.micro`, volume **8 GiB gp3**.
 2. Hubungkan instance:
@@ -137,17 +137,19 @@ Prasyarat: akun AWS, key pair SSH, dan Security Group dengan inbound SSH 22 (dar
    sudo bash scripts/setup-ec2.sh
    ```
 
-   Skrip memasang dependensi, membuat user `kosthub`, menyiapkan virtualenv, menulis unit systemd `kosthub.service`, lalu menyalakan layanan pada port 8000.
+   Skrip memasang dependensi, membuat user `kosthub`, menyiapkan virtualenv, menulis unit systemd `kosthub.service` (Gunicorn pada port 8000), memasang Nginx sebagai reverse proxy port 80, lalu menyalakan kedua layanan.
 
 5. Verifikasi di server:
 
    ```bash
-   curl -fsS http://127.0.0.1:8000/api/health
-   bash scripts/healthcheck.sh
-   sudo systemctl status kosthub
+   curl -fsS http://127.0.0.1/api/health
+   BASE_URL=http://127.0.0.1 bash scripts/healthcheck.sh
+   sudo systemctl status kosthub nginx
    ```
 
-Gunicorn mendengarkan port **8000**. Agar aplikasi dapat dibuka dari internet melalui port 80, tambahkan aturan inbound TCP 8000 atau pasang reverse proxy (misalnya Nginx) yang meneruskan port 80 ke `127.0.0.1:8000`. Untuk demo, `http://<IP-PUBLIK>:8000` sudah cukup bila port 8000 dibuka.
+   Akses aplikasi melalui `http://<IP-PUBLIK>`.
+
+Arsitektur deployment: Nginx menerima permintaan HTTP pada port **80** dan meneruskannya ke Gunicorn di `127.0.0.1:8000`. Gunicorn tidak diekspos langsung ke internet; Security Group hanya membuka port 80 untuk publik. Konfigurasi reverse proxy berada di `/etc/nginx/conf.d/kosthub.conf` dan dibuat ulang secara idempoten oleh `scripts/setup-ec2.sh`.
 
 Memperbarui aplikasi di server:
 
