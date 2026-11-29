@@ -40,8 +40,8 @@
   <text x="1012" y="237" text-anchor="end" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#BFDCD6">2 vCPU burst · 1 GiB RAM</text>
 
   <rect x="428" y="278" width="360" height="52" rx="8" fill="#EFF8F6" stroke="#D5E7E2"/>
-  <text x="446" y="299" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0B3B36">Gunicorn + Flask</text>
-  <text x="446" y="317" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#64748B">REST API /api/* · autentikasi token</text>
+  <text x="446" y="298" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0B3B36">Nginx → Gunicorn + Flask</text>
+  <text x="446" y="316" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#64748B">proxy :80 → 127.0.0.1:8000 · REST API</text>
 
   <rect x="428" y="342" width="360" height="52" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
   <text x="446" y="363" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#92400E">Frontend statis</text>
